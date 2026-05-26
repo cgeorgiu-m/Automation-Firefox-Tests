@@ -1,0 +1,220 @@
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="format-detection" content="telephone=no">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TLS Client Test - TLS Fingerprinting - BrowserLeaks</title>
+<meta name="description" content="Check your browser's supported SSL/TLS protocols. Inspect TLS ClientHello, supported cipher suites, TLS extensions, test ECH support. Identify weak or insecure options, generate a JA3/JA4 TLS fingerprint, and test how the browser handles insecure mixed content.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://browserleaks.com/tls">
+<meta property="og:site_name" content="BrowserLeaks">
+<meta property="og:title" content="TLS Client Test - TLS Fingerprinting">
+<meta property="og:description" content="Check your browser's supported SSL/TLS protocols. Inspect TLS ClientHello, supported cipher suites, TLS extensions, test ECH support. Identify weak or insecure options, generate a JA3/JA4 TLS fingerprint, and test how the browser handles insecure mixed content.">
+<link type="text/css" rel="stylesheet" media="all" href="/css/style.css?v=57520745">
+<noscript><style type="text/css">.script{opacity:.5}.js-hide-block{display:block}</style></noscript>
+<script>(function(){var a='.doscript{display:block}.noscript{display:none!important}.script{opacity:1}',b=document.head||document.getElementsByTagName('head')[0],c=document.createElement('style');c.type='text/css';c.styleSheet?c.styleSheet.cssText=a:c.appendChild(document.createTextNode(a));b.appendChild(c)})()</script><style type="text/css">.doscript{display:block}.noscript{display:none!important}.script{opacity:1}</style>
+<script src="/js/default.js?v=57520745"></script>
+<link rel="icon" sizes="32x32" href="https://browserleaks.com/favicon.ico">
+<link rel="icon" sizes="196x196" href="https://browserleaks.com/img/favicons/icon-196x196.png?v=39295881">
+<link rel="apple-touch-icon" sizes="180x180" href="https://browserleaks.com/img/favicons/apple-touch-icon.png?v=39295881">
+<link rel="manifest" href="https://browserleaks.com/manifest.json?v=39295881">
+<meta name="msapplication-config" content="https://browserleaks.com/browserconfig.xml?v=39295881">
+</head>
+<body spellcheck="false"><div id="logo" class="n-640"><a href="/" title="Home" tabindex="-1"><strong>BrowserLeaks</strong></a></div>
+
+<nav aria-haspopup="true">
+<div id="nav">
+  <div id="nav-pin" class="n-640">
+    <form name="nav-pin-form" id="nav-pin-form" method="POST" action="/tls" onsubmit="return false">
+    <input type="submit" id="nav-pin-submit" name="nav-pin-submit" value="1" title="Toggle Menu">
+    </form>
+  </div>
+  <div id="nav-hover">
+    <div id="nav-menu">
+      <input id="nav-checkbox" type="checkbox" autocomplete="off" aria-label="Menu" title="Menu">
+      <span class="nav-hb"></span><span class="nav-hb"></span><span class="nav-hb"></span>
+      <ul>
+      <li><div class="nav-close"></div></li>
+        <li class="margin"><a class="ico-index" href="/" title="Home Page" rel="nofollow">Home Page</a></li>
+        <li><a class="ico-ip" href="/ip" title="What Is My IP Address">IP Address</a></li>
+        <li><a class="ico-javascript" href="/javascript" title="JavaScript Browser Information">JavaScript</a></li>
+        <li><a class="ico-webrtc" href="/webrtc" title="WebRTC Leak Test">WebRTC Leak Test</a></li>
+        <li><a class="ico-canvas" href="/canvas" title="HTML5 Canvas Fingerprinting">Canvas Fingerprint</a></li>
+        <li><a class="ico-webgl" href="/webgl" title="WebGL Browser Report">WebGL Report</a></li>
+        <li><a class="ico-fonts" href="/fonts" title="Font Fingerprinting">Font Fingerprinting</a></li>
+        <li><a class="ico-geo" href="/geo" title="HTML5 Geolocation API and Reverse Geocoding">Geolocation API</a></li>
+        <li><a class="ico-features" href="/features" title="HTML5 Features Detection">Features Detection</a></li>
+        <li><a class="this ico-tls" href="/tls" title="TLS Client Security Test" rel="nofollow">TLS Client Test</a></li>
+        <li class="margin-less"><a class="ico-proxy" href="/proxy" title="Content Filtering Proxy Software Detection">Content Filters</a></li>
+        <li class="margin-less"><a class="ico-more" href="https://browserleaks.com/#more" title="More Tools" rel="nofollow">More Tools</a></li>
+        <li><a class="ico-settings" href="/settings" title="Site Settings" rel="nofollow">Settings</a></li>
+      </ul>
+      <div class="nav-dark"></div>
+    </div>
+  </div>
+</div>
+</nav>
+
+<div class="responsive-header responsive-show">
+  <div class="responsive-home"><a href="/" title="Home"><div class="svg-icon svg-fingerprint"></div></a></div>
+  <div class="responsive-search"><div class="responsive-search-icon svg-icon svg-search"></div></div>
+  <div class="responsive-search-form n"><input type="search" id="responsive-search-input" maxlength="512" aria-label="Enter IP Address or Domain Name" placeholder="Enter IP Address or Domain Name"><input type="button" class="responsive-search-submit n" value=""></div>
+</div>
+
+<div id="content">
+  <div id="lookup-form" class="n-640">
+    <form action="/search" method="POST">
+    <ul>
+      <li><input tabindex="2" aria-label="IP Address Lookup" placeholder="IP Address Lookup" type="text" id="lookup-input" class="placeholder" name="data" title="Enter IP Address or Domain Name" maxlength="512"></li>
+      <li><input tabindex="3" type="submit" id="lookup-submit" class="svg-search" name="lookup-submit" value="" title="Submit"></li>
+    </ul>
+    </form>
+  </div>
+
+<header><h1><a href="/tls">TLS Client Test</a></h1><div data-html2canvas-ignore="" id="screenshot" class="svg-photo" title="Take a screenshot of the entire page"></div></header>
+
+<p>This page displays your web browser's SSL/TLS capabilities, including supported TLS protocols, cipher suites, extensions, and key exchange groups. It highlights any weak or insecure options and generates a TLS fingerprint in JA3/JA4 formats. Additionally, it tests how your browser handles insecure mixed content requests.</p>
+<table>
+  <tbody><tr class="thead"><td colspan="2"><h3>Your Web Browser</h3></td></tr>
+  <tr><td>HTTP User-Agent</td><td class="wball">Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:109.0) Gecko/20100101 Firefox/115.0</td></tr>
+</tbody></table>
+
+<table>
+  <tbody><tr class="thead"><td colspan="2"><h3>Protocol Support</h3></td></tr>
+  <tr><td><a href="https://tls13.browserleaks.com/" class="dot" rel="noopener" target="_blank">TLS 1.3</a></td><td class="tls-proto-ver"><span class="true">✔</span> Enabled</td></tr>
+  <tr><td><a href="https://tls12.browserleaks.com/" class="dot" rel="noopener" target="_blank">TLS 1.2</a></td><td id="tls-1-2" class="tls-proto-ver testing relative"><span class="true">✔</span>  Enabled</td></tr>
+  <tr><td><a href="https://tls11.browserleaks.com/" class="dot" rel="noopener" target="_blank">TLS 1.1</a></td><td id="tls-1-1" class="tls-proto-ver testing relative"><span class="false">✖</span>  Disabled <strong class="tls-good">(Good)</strong></td></tr>
+  <tr><td><a href="https://tls10.browserleaks.com/" class="dot" rel="noopener" target="_blank">TLS 1.0</a></td><td id="tls-1-0" class="tls-proto-ver testing relative"><span class="false">✖</span>  Disabled <strong class="tls-good">(Good)</strong></td></tr>
+</tbody></table>
+
+<table>
+  <tbody><tr class="thead"><td colspan="2"><h3>Mixed Content Test</h3></td></tr>
+  <tr><td title="Active content: &lt;script&gt; &lt;link&gt; &lt;iframe&gt; &lt;object data&gt; Fetch/XHR/sendBeacon" class="cursor-help">Active Content</td><td class="mixed testing" id="mixed-fetch"><span class="true">✔</span> Blocked</td></tr>
+  <tr><td title="Passive/Display content: &lt;img&gt; &lt;audio&gt; &lt;video&gt; &lt;object subresources&gt;" class="cursor-help">Passive Content</td><td class="mixed testing" id="mixed-image"><span class="true">✔</span> Upgraded to HTTPS</td></tr>
+</tbody></table>
+
+<table>
+  <tbody><tr class="thead"><td colspan="2"><h3>TLS Fingerprint</h3></td></tr>
+  <tr>
+    <td>JA4</td>
+    <td class="relative more">
+      <div class="more-container">
+        <span class="more-inline"><span id="ja4" class="testing"><span class="wball mono">t13d1517h2_8daaf6152771_68c5a8c2958d</span></span></span>
+        <input id="tls-expand" class="more-button" type="button" value="Expand" data-html2canvas-ignore="">
+      </div>
+      <noscript><iframe src="https://tls.browserleaks.com/iframe/ja4" scrolling="no" height="26" class="noscript noscript-iframe"></iframe><div class="load-div noscript-timeout"></div></noscript>
+    </td>
+  </tr>
+  <tr class="tls-fp-full n"><td title="JA4 Raw Fingerprint" class="cursor-help">JA4_r</td><td id="ja4_r"><span class="wball mono">t13d1517h2_002f,0035,009c,009d,1301,1302,1303,c013,c014,c02b,c02c,c02f,c030,cca8,cca9_0005,000a,000b,000d,0012,0017,001b,001c,0022,0023,002b,002d,0033,fe0d,ff01_0403,0503,0603,0804,0805,0806,0401,0501,0601,0201</span></td></tr>
+  <tr>
+    <td title="JA4 Original Order" class="cursor-help">JA4_o</td>
+    <td id="ja4_o" class="relative testing"><span class="wball mono">t13d1517h2_77608d807651_02cb82eae503</span></td>
+  </tr>
+  <tr class="tls-fp-full n"><td title="JA4 Raw Fingerprint, Original Order" class="cursor-help">JA4_ro</td><td id="ja4_ro"><span class="wball mono">t13d1517h2_1301,1303,1302,c02b,c02f,cca9,cca8,c02c,c030,c013,c014,009c,009d,002f,0035_0000,0017,ff01,000a,000b,0023,0010,0005,0022,0012,0033,002b,000d,002d,001c,001b,fe0d_0403,0503,0603,0804,0805,0806,0401,0501,0601,0201</span></td></tr>
+  <tr>
+    <td>JA3</td>
+    <td id="ja3_hash" class="relative testing"><span class="wball mono">424f6d9c8b8928c0a0489a4f1a0f3e89</span></td>
+  </tr>
+  <tr class="tls-fp-full n"><td title="JA3 Raw Fingerprint" class="cursor-help">JA3_r</td><td id="ja3_text"><span class="wball mono">771,4865-4867-4866-49195-49199-52393-52392-49196-49200-49171-49172-156-157-47-53,0-23-65281-10-11-35-16-5-34-18-51-43-13-45-28-27-65037,4588-29-23-24-25-256-257,0</span></td></tr>
+  <tr>
+    <td title="JA3 Normalized - sort extensions to mitigate TLS ClientHello permutation (random hash in Chrome)" class="cursor-help">JA3_n</td>
+    <td id="ja3n_hash" class="relative testing"><span class="wball mono">1d9334692003212ed6c01718554b1b1c</span></td>
+  </tr>
+  <tr class="tls-fp-full n">
+    <td title="JA3 Raw Fingerprint, Normalized - sort extensions to mitigate TLS ClientHello permutation (random hash in Chrome)" class="cursor-help">JA3_rn</td>
+    <td id="ja3n_text"><span class="wball mono">771,4865-4867-4866-49195-49199-52393-52392-49196-49200-49171-49172-156-157-47-53,0-5-10-11-13-16-18-23-27-28-34-35-43-45-51-65037-65281,4588-29-23-24-25-256-257,0</span></td>
+  </tr>
+</tbody></table>
+
+<table class="tls-table responsive-table-999">
+<tbody>
+  <tr class="thead">
+    <td colspan="2" class="relative">
+      <h3>TLS Handshake</h3>
+      <form class="xform" method="POST" action="/tls" onsubmit="return false">
+      <input type="hidden" name="tls-swap" value="1">
+      <button type="submit" class="uint-swap xref" title="Switch to Decimal values" data-html2canvas-ignore="">dec values</button>
+      </form>
+    </td>
+  </tr>
+</tbody>
+<tbody class="responsive-tbody">
+  <tr><td>TLS Protocol</td><td><div class="uint-flex"><code class="uint-code padding-0" data-alt-id="772" data-alt-pad="3" data-use-pad="0">0x<span class="upper">0304</span></code> TLS 1.3</div></td></tr>
+  <tr><td>Cipher Suite</td><td><div class="uint-flex"><code class="uint-code padding-0" data-alt-id="4865" data-alt-pad="2" data-use-pad="0">0x<span class="upper">1301</span></code> TLS_AES_128_GCM_SHA256 <strong class="tls-good"><span title="Recommended by the IETF" class="cursor-help">Recommended</span></strong> <span class="tls-cipher-ver">TLS 1.3</span></div></td></tr>
+  <tr><td>Key Exchange</td><td><div class="uint-flex"><code class="uint-code padding-0" data-alt-id="4588" data-alt-pad="2" data-use-pad="0">0x<span class="upper">11ec</span></code> X25519MLKEM768</div></td></tr>
+  <tr><td>Signature Scheme</td><td><div class="uint-flex"><code class="uint-code padding-0" data-alt-id="1027" data-alt-pad="2" data-use-pad="0">0x<span class="upper">0403</span></code> ecdsa_secp256r1_sha256</div></td></tr>
+</tbody>
+<tbody>
+  <tr class="thead"><td colspan="2"><h3>Encrypted Client Hello</h3></td></tr>
+</tbody>
+<tbody>
+  <tr>
+    <td>ECH Success</td>
+    <td id="ech-status" class="relative testing"><span class="true">✔</span> True</td>
+  </tr>
+  <tr><td title="Public SNI" class="cursor-help">Outer SNI</td><td id="ech-outer" class="wball testing">tls-outer.browserleaks.com</td></tr>
+  <tr><td title="Encrypted SNI" class="cursor-help">Inner SNI</td><td id="ech-inner" class="wball testing">tls.browserleaks.com</td></tr>
+</tbody>
+</table>
+
+<table class="tls-table nxmrg responsive-table-999">
+<tbody>
+  <tr class="thead"><td colspan="2"><h3>Supported Cipher Suites<span class="n-640"> (in order as received)</span></h3></td></tr>
+</tbody>
+<tbody class="responsive-tbody">
+  <tr><td colspan="1" rowspan="45" class="n-999">Cipher Suites</td><td><div class="uint-flex"><code class="uint-code padding-0" data-alt-id="4865" data-alt-pad="2" data-use-pad="0">0x<span class="upper">1301</span></code> TLS_AES_128_GCM_SHA256 <strong class="tls-good"><span title="Recommended by the IETF" class="cursor-help">Recommended</span></strong> <span class="tls-cipher-ver">TLS 1.3</span></div></td></tr>
+  <tr><td><div class="uint-flex"><code class="uint-code padding-0" data-alt-id="4867" data-alt-pad="2" data-use-pad="0">0x<span class="upper">1303</span></code> TLS_CHACHA20_POLY1305_SHA256 <strong class="tls-good"><span title="Recommended by the IETF" class="cursor-help">Recommended</span></strong> <span class="tls-cipher-ver">TLS 1.3</span></div></td></tr>
+  <tr><td><div class="uint-flex"><code class="uint-code padding-0" data-alt-id="4866" data-alt-pad="2" data-use-pad="0">0x<span class="upper">1302</span></code> TLS_AES_256_GCM_SHA384 <strong class="tls-good"><span title="Recommended by the IETF" class="cursor-help">Recommended</span></strong> <span class="tls-cipher-ver">TLS 1.3</span></div></td></tr>
+  <tr><td><div class="uint-flex"><code class="uint-code padding-0" data-alt-id="49195" data-alt-pad="1" data-use-pad="0">0x<span class="upper">c02b</span></code> TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256 <strong class="tls-good"><span title="Recommended by the IETF" class="cursor-help">Recommended</span></strong> <span class="tls-cipher-ver">TLS 1.2</span></div></td></tr>
+  <tr><td><div class="uint-flex"><code class="uint-code padding-0" data-alt-id="49199" data-alt-pad="1" data-use-pad="0">0x<span class="upper">c02f</span></code> TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256 <strong class="tls-good"><span title="Recommended by the IETF" class="cursor-help">Recommended</span></strong> <span class="tls-cipher-ver">TLS 1.2</span></div></td></tr>
+  <tr><td><div class="uint-flex"><code class="uint-code padding-0" data-alt-id="52393" data-alt-pad="1" data-use-pad="0">0x<span class="upper">cca9</span></code> TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256 <strong class="tls-good"><span title="Recommended by the IETF" class="cursor-help">Recommended</span></strong> <span class="tls-cipher-ver">TLS 1.2</span></div></td></tr>
+  <tr><td><div class="uint-flex"><code class="uint-code padding-0" data-alt-id="52392" data-alt-pad="1" data-use-pad="0">0x<span class="upper">cca8</span></code> TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256 <strong class="tls-good"><span title="Recommended by the IETF" class="cursor-help">Recommended</span></strong> <span class="tls-cipher-ver">TLS 1.2</span></div></td></tr>
+  <tr><td><div class="uint-flex"><code class="uint-code padding-0" data-alt-id="49196" data-alt-pad="1" data-use-pad="0">0x<span class="upper">c02c</span></code> TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384 <strong class="tls-good"><span title="Recommended by the IETF" class="cursor-help">Recommended</span></strong> <span class="tls-cipher-ver">TLS 1.2</span></div></td></tr>
+  <tr><td><div class="uint-flex"><code class="uint-code padding-0" data-alt-id="49200" data-alt-pad="1" data-use-pad="0">0x<span class="upper">c030</span></code> TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 <strong class="tls-good"><span title="Recommended by the IETF" class="cursor-help">Recommended</span></strong> <span class="tls-cipher-ver">TLS 1.2</span></div></td></tr>
+  <tr><td><div class="uint-flex"><code class="uint-code padding-0" data-alt-id="49171" data-alt-pad="1" data-use-pad="0">0x<span class="upper">c013</span></code> TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA <strong class="tls-mid"><span title="Cipher Block Chaining. In 2013, researchers demonstrated a timing attack against several TLS implementations using the CBC encryption algorithm. Additionally, the CBC mode is vulnerable to plain-text attacks in TLS 1.0, SSL 3.0 and lower. A fix has been introduced with TLS 1.2 in form of the GCM mode which is not vulnerable to the BEAST attack. GCM should be preferred over CBC." class="cursor-help">CBC</span>, <span title="Secure Hash Algorithm 1 has been proven to be insecure as of 2017." class="cursor-help">SHA-1</span></strong> <span class="tls-cipher-ver">TLS 1.0,1.1,1.2</span></div></td></tr>
+  <tr><td><div class="uint-flex"><code class="uint-code padding-0" data-alt-id="49172" data-alt-pad="1" data-use-pad="0">0x<span class="upper">c014</span></code> TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA <strong class="tls-mid"><span title="Cipher Block Chaining. In 2013, researchers demonstrated a timing attack against several TLS implementations using the CBC encryption algorithm. Additionally, the CBC mode is vulnerable to plain-text attacks in TLS 1.0, SSL 3.0 and lower. A fix has been introduced with TLS 1.2 in form of the GCM mode which is not vulnerable to the BEAST attack. GCM should be preferred over CBC." class="cursor-help">CBC</span>, <span title="Secure Hash Algorithm 1 has been proven to be insecure as of 2017." class="cursor-help">SHA-1</span></strong> <span class="tls-cipher-ver">TLS 1.0,1.1,1.2</span></div></td></tr>
+  <tr><td><div class="uint-flex"><code class="uint-code padding-0" data-alt-id="156" data-alt-pad="3" data-use-pad="0">0x<span class="upper">009c</span></code> TLS_RSA_WITH_AES_128_GCM_SHA256 <strong class="tls-mid"><span title="Non-ephemeral Key Exchange. This key exchange algorithm does not support Perfect Forward Secrecy (PFS) which is recommended, so attackers cannot decrypt the complete communication stream." class="cursor-help">NO PFS</span></strong> <span class="tls-cipher-ver">TLS 1.2</span></div></td></tr>
+  <tr><td><div class="uint-flex"><code class="uint-code padding-0" data-alt-id="157" data-alt-pad="3" data-use-pad="0">0x<span class="upper">009d</span></code> TLS_RSA_WITH_AES_256_GCM_SHA384 <strong class="tls-mid"><span title="Non-ephemeral Key Exchange. This key exchange algorithm does not support Perfect Forward Secrecy (PFS) which is recommended, so attackers cannot decrypt the complete communication stream." class="cursor-help">NO PFS</span></strong> <span class="tls-cipher-ver">TLS 1.2</span></div></td></tr>
+  <tr><td><div class="uint-flex"><code class="uint-code padding-0" data-alt-id="47" data-alt-pad="4" data-use-pad="0">0x<span class="upper">002f</span></code> TLS_RSA_WITH_AES_128_CBC_SHA <strong class="tls-mid"><span title="Non-ephemeral Key Exchange. This key exchange algorithm does not support Perfect Forward Secrecy (PFS) which is recommended, so attackers cannot decrypt the complete communication stream." class="cursor-help">NO PFS</span>, <span title="Cipher Block Chaining. In 2013, researchers demonstrated a timing attack against several TLS implementations using the CBC encryption algorithm. Additionally, the CBC mode is vulnerable to plain-text attacks in TLS 1.0, SSL 3.0 and lower. A fix has been introduced with TLS 1.2 in form of the GCM mode which is not vulnerable to the BEAST attack. GCM should be preferred over CBC." class="cursor-help">CBC</span>, <span title="Secure Hash Algorithm 1 has been proven to be insecure as of 2017." class="cursor-help">SHA-1</span></strong> <span class="tls-cipher-ver">TLS 1.0,1.1,1.2</span></div></td></tr>
+  <tr><td><div class="uint-flex"><code class="uint-code padding-0" data-alt-id="53" data-alt-pad="4" data-use-pad="0">0x<span class="upper">0035</span></code> TLS_RSA_WITH_AES_256_CBC_SHA <strong class="tls-mid"><span title="Non-ephemeral Key Exchange. This key exchange algorithm does not support Perfect Forward Secrecy (PFS) which is recommended, so attackers cannot decrypt the complete communication stream." class="cursor-help">NO PFS</span>, <span title="Cipher Block Chaining. In 2013, researchers demonstrated a timing attack against several TLS implementations using the CBC encryption algorithm. Additionally, the CBC mode is vulnerable to plain-text attacks in TLS 1.0, SSL 3.0 and lower. A fix has been introduced with TLS 1.2 in form of the GCM mode which is not vulnerable to the BEAST attack. GCM should be preferred over CBC." class="cursor-help">CBC</span>, <span title="Secure Hash Algorithm 1 has been proven to be insecure as of 2017." class="cursor-help">SHA-1</span></strong> <span class="tls-cipher-ver">TLS 1.0,1.1,1.2</span></div></td></tr>
+</tbody>
+</table>
+
+<table class="tls-table nxmrg responsive-table">
+<tbody>
+  <tr class="thead"><td colspan="2"><h3>Supported TLS Extensions<span class="n-640"> (in order as received)</span></h3></td></tr>
+</tbody>
+<tbody id="tls-extensions" class="responsive-tbody"><tr></tr><tr><td colspan="1" rowspan="17" class="n-640">TLS Extensions</td><td><div class="uint-flex"><code class="uint-code padding-0" data-alt-id="0" data-alt-pad="5" data-use-pad="0">0x<span class="upper">0000</span></code>server_name</div></td></tr><tr><td><div class="uint-flex"><code class="uint-code padding-0" data-alt-id="23" data-alt-pad="4" data-use-pad="0">0x<span class="upper">0017</span></code>extended_main_secret</div></td></tr><tr><td><div class="uint-flex"><code class="uint-code padding-0" data-alt-id="65281" data-alt-pad="1" data-use-pad="0">0x<span class="upper">ff01</span></code>renegotiation_info</div></td></tr><tr><td><div class="uint-flex"><code class="uint-code padding-0" data-alt-id="10" data-alt-pad="4" data-use-pad="0">0x<span class="upper">000a</span></code>supported_groups</div></td></tr><tr><td><div class="uint-flex"><code class="uint-code padding-0" data-alt-id="11" data-alt-pad="4" data-use-pad="0">0x<span class="upper">000b</span></code>ec_point_formats</div></td></tr><tr><td><div class="uint-flex"><code class="uint-code padding-0" data-alt-id="35" data-alt-pad="4" data-use-pad="0">0x<span class="upper">0023</span></code>session_ticket</div></td></tr><tr><td><div class="uint-flex"><code class="uint-code padding-0" data-alt-id="16" data-alt-pad="4" data-use-pad="0">0x<span class="upper">0010</span></code>application_layer_protocol_negotiation</div></td></tr><tr><td><div class="uint-flex"><code class="uint-code padding-0" data-alt-id="5" data-alt-pad="5" data-use-pad="0">0x<span class="upper">0005</span></code>status_request</div></td></tr><tr><td><div class="uint-flex"><code class="uint-code padding-0" data-alt-id="34" data-alt-pad="4" data-use-pad="0">0x<span class="upper">0022</span></code>delegated_credential</div></td></tr><tr><td><div class="uint-flex"><code class="uint-code padding-0" data-alt-id="18" data-alt-pad="4" data-use-pad="0">0x<span class="upper">0012</span></code>signed_certificate_timestamp</div></td></tr><tr><td><div class="uint-flex"><code class="uint-code padding-0" data-alt-id="51" data-alt-pad="4" data-use-pad="0">0x<span class="upper">0033</span></code>key_share</div></td></tr><tr><td><div class="uint-flex"><code class="uint-code padding-0" data-alt-id="43" data-alt-pad="4" data-use-pad="0">0x<span class="upper">002b</span></code>supported_versions</div></td></tr><tr><td><div class="uint-flex"><code class="uint-code padding-0" data-alt-id="13" data-alt-pad="4" data-use-pad="0">0x<span class="upper">000d</span></code>signature_algorithms</div></td></tr><tr><td><div class="uint-flex"><code class="uint-code padding-0" data-alt-id="45" data-alt-pad="4" data-use-pad="0">0x<span class="upper">002d</span></code>psk_key_exchange_modes</div></td></tr><tr><td><div class="uint-flex"><code class="uint-code padding-0" data-alt-id="28" data-alt-pad="4" data-use-pad="0">0x<span class="upper">001c</span></code>record_size_limit</div></td></tr><tr><td><div class="uint-flex"><code class="uint-code padding-0" data-alt-id="27" data-alt-pad="4" data-use-pad="0">0x<span class="upper">001b</span></code>compress_certificate</div></td></tr><tr><td><div class="uint-flex"><code class="uint-code padding-0" data-alt-id="65037" data-alt-pad="1" data-use-pad="0">0x<span class="upper">fe0d</span></code>encrypted_client_hello</div></td></tr></tbody><tbody><tr class="thead"><td colspan="2"><h3>application_layer_protocol_negotiation</h3></td></tr></tbody><tbody class="responsive-tbody"><tr><td colspan="1" rowspan="2" class="">protocol_name_list</td><td class="wball rowspan-width-fix">h2</td></tr><tr><td class="wball rowspan-width-fix">http/1.1</td></tr></tbody><tbody><tr class="thead"><td colspan="2"><h3>compress_certificate</h3></td></tr></tbody><tbody class="responsive-tbody"><tr><td colspan="1" rowspan="3" class="n-640">algorithms</td><td class=""><div class="uint-flex"><code class="uint-code padding-0" data-alt-id="1" data-alt-pad="5" data-use-pad="0">0x<span class="upper">0001</span></code>zlib</div></td></tr><tr><td class=""><div class="uint-flex"><code class="uint-code padding-0" data-alt-id="2" data-alt-pad="5" data-use-pad="0">0x<span class="upper">0002</span></code>brotli</div></td></tr><tr><td class=""><div class="uint-flex"><code class="uint-code padding-0" data-alt-id="3" data-alt-pad="5" data-use-pad="0">0x<span class="upper">0003</span></code>zstd</div></td></tr></tbody><tbody><tr class="thead"><td colspan="2"><h3>delegated_credential</h3></td></tr></tbody><tbody class="responsive-tbody"><tr><td colspan="1" rowspan="3" class="n-640">algorithms</td><td class=""><div class="uint-flex"><code class="uint-code padding-0" data-alt-id="1027" data-alt-pad="2" data-use-pad="0">0x<span class="upper">0403</span></code>ecdsa_secp256r1_sha256</div></td></tr><tr><td class=""><div class="uint-flex"><code class="uint-code padding-0" data-alt-id="1283" data-alt-pad="2" data-use-pad="0">0x<span class="upper">0503</span></code>ecdsa_secp384r1_sha384</div></td></tr><tr><td class=""><div class="uint-flex"><code class="uint-code padding-0" data-alt-id="1539" data-alt-pad="2" data-use-pad="0">0x<span class="upper">0603</span></code>ecdsa_secp521r1_sha512</div></td></tr></tbody><tbody><tr class="thead"><td colspan="2"><h3>ec_point_formats</h3></td></tr></tbody><tbody class="responsive-tbody"><tr><td colspan="1" rowspan="1" class="">ec_point_format_list</td><td class=""><div class="uint-flex"><code class="uint-code padding-0" data-alt-id="0" data-alt-pad="5" data-use-pad="0">0x<span class="upper">0000</span></code>uncompressed</div></td></tr></tbody><tbody><tr class="thead"><td colspan="2"><h3>encrypted_client_hello</h3></td></tr></tbody><tbody class="responsive-tbody"><tr><td>type</td><td class="wball">outer</td></tr><tr><td>kdf_id</td><td class="wball"><div class="uint-flex"><code class="uint-code padding-0" data-alt-id="1" data-alt-pad="5" data-use-pad="0">0x<span class="upper">0001</span></code>HKDF-SHA256</div></td></tr><tr><td>aead_id</td><td class="wball"><div class="uint-flex"><code class="uint-code padding-0" data-alt-id="1" data-alt-pad="5" data-use-pad="0">0x<span class="upper">0001</span></code>AES-128-GCM</div></td></tr><tr><td>config_id</td><td class="wball">6</td></tr><tr><td>enc_length</td><td class="wball">32</td></tr><tr><td>payload_length</td><td class="wball">175</td></tr><tr><td colspan="1" rowspan="4" class="">inner_extensions</td><td class="rowspan-width-fix"><div class="uint-flex"><code class="uint-code padding-0" data-alt-id="65037" data-alt-pad="1" data-use-pad="0">0x<span class="upper">fe0d</span></code>encrypted_client_hello</div></td></tr><tr><td class="rowspan-width-fix"><div class="uint-flex"><code class="uint-code padding-0" data-alt-id="0" data-alt-pad="5" data-use-pad="0">0x<span class="upper">0000</span></code>server_name</div></td></tr><tr><td class="rowspan-width-fix"><div class="uint-flex"><code class="uint-code padding-0" data-alt-id="43" data-alt-pad="4" data-use-pad="0">0x<span class="upper">002b</span></code>supported_versions</div></td></tr><tr><td class="rowspan-width-fix"><div class="uint-flex"><code class="uint-code padding-0" data-alt-id="64768" data-alt-pad="1" data-use-pad="0">0x<span class="upper">fd00</span></code>ech_outer_extensions</div></td></tr></tbody><tbody><tr class="thead"><td colspan="2"><h3>key_share</h3></td></tr></tbody><tbody class="responsive-tbody"><tr><td colspan="1" rowspan="2" class="n-640">client_shares</td><td class=""><div class="uint-flex"><code class="uint-code padding-0" data-alt-id="4588" data-alt-pad="2" data-use-pad="0">0x<span class="upper">11ec</span></code>X25519MLKEM768</div></td></tr><tr><td class=""><div class="uint-flex"><code class="uint-code padding-0" data-alt-id="29" data-alt-pad="4" data-use-pad="0">0x<span class="upper">001d</span></code>x25519</div></td></tr></tbody><tbody><tr class="thead"><td colspan="2"><h3>psk_key_exchange_modes</h3></td></tr></tbody><tbody class="responsive-tbody"><tr><td colspan="1" rowspan="1" class="">ke_modes</td><td class=""><div class="uint-flex"><code class="uint-code padding-0" data-alt-id="1" data-alt-pad="5" data-use-pad="0">0x<span class="upper">0001</span></code>psk_dhe_ke</div></td></tr></tbody><tbody><tr class="thead"><td colspan="2"><h3>record_size_limit</h3></td></tr></tbody><tbody class="responsive-tbody"><tr><td>record_size_limit</td><td class="wball">16385</td></tr></tbody><tbody><tr class="thead"><td colspan="2"><h3>server_name</h3></td></tr></tbody><tbody class="responsive-tbody"><tr><td>server_name</td><td class="wball">tls-outer.browserleaks.com</td></tr></tbody><tbody><tr class="thead"><td colspan="2"><h3>signature_algorithms</h3></td></tr></tbody><tbody class="responsive-tbody"><tr><td colspan="1" rowspan="10" class="n-640">algorithms</td><td class=""><div class="uint-flex"><code class="uint-code padding-0" data-alt-id="1027" data-alt-pad="2" data-use-pad="0">0x<span class="upper">0403</span></code>ecdsa_secp256r1_sha256</div></td></tr><tr><td class=""><div class="uint-flex"><code class="uint-code padding-0" data-alt-id="1283" data-alt-pad="2" data-use-pad="0">0x<span class="upper">0503</span></code>ecdsa_secp384r1_sha384</div></td></tr><tr><td class=""><div class="uint-flex"><code class="uint-code padding-0" data-alt-id="1539" data-alt-pad="2" data-use-pad="0">0x<span class="upper">0603</span></code>ecdsa_secp521r1_sha512</div></td></tr><tr><td class=""><div class="uint-flex"><code class="uint-code padding-0" data-alt-id="2052" data-alt-pad="2" data-use-pad="0">0x<span class="upper">0804</span></code>rsa_pss_rsae_sha256</div></td></tr><tr><td class=""><div class="uint-flex"><code class="uint-code padding-0" data-alt-id="2053" data-alt-pad="2" data-use-pad="0">0x<span class="upper">0805</span></code>rsa_pss_rsae_sha384</div></td></tr><tr><td class=""><div class="uint-flex"><code class="uint-code padding-0" data-alt-id="2054" data-alt-pad="2" data-use-pad="0">0x<span class="upper">0806</span></code>rsa_pss_rsae_sha512</div></td></tr><tr><td class=""><div class="uint-flex"><code class="uint-code padding-0" data-alt-id="1025" data-alt-pad="2" data-use-pad="0">0x<span class="upper">0401</span></code>rsa_pkcs1_sha256</div></td></tr><tr><td class=""><div class="uint-flex"><code class="uint-code padding-0" data-alt-id="1281" data-alt-pad="2" data-use-pad="0">0x<span class="upper">0501</span></code>rsa_pkcs1_sha384</div></td></tr><tr><td class=""><div class="uint-flex"><code class="uint-code padding-0" data-alt-id="1537" data-alt-pad="2" data-use-pad="0">0x<span class="upper">0601</span></code>rsa_pkcs1_sha512</div></td></tr><tr><td class=""><div class="uint-flex"><code class="uint-code padding-0" data-alt-id="513" data-alt-pad="3" data-use-pad="0">0x<span class="upper">0201</span></code>rsa_pkcs1_sha1</div></td></tr></tbody><tbody><tr class="thead"><td colspan="2"><h3>status_request</h3></td></tr></tbody><tbody class="responsive-tbody"><tr><td colspan="1" rowspan="1" class="">status_type</td><td class=""><div class="uint-flex"><code class="uint-code padding-0" data-alt-id="1" data-alt-pad="5" data-use-pad="0">0x<span class="upper">0001</span></code>ocsp</div></td></tr><tr><td>responder_id_list</td><td class="wball">0</td></tr><tr><td>request_extensions</td><td class="wball">0</td></tr></tbody><tbody><tr class="thead"><td colspan="2"><h3>supported_groups</h3></td></tr></tbody><tbody class="responsive-tbody"><tr><td colspan="1" rowspan="7" class="n-640">named_group_list</td><td class=""><div class="uint-flex"><code class="uint-code padding-0" data-alt-id="4588" data-alt-pad="2" data-use-pad="0">0x<span class="upper">11ec</span></code>X25519MLKEM768</div></td></tr><tr><td class=""><div class="uint-flex"><code class="uint-code padding-0" data-alt-id="29" data-alt-pad="4" data-use-pad="0">0x<span class="upper">001d</span></code>x25519</div></td></tr><tr><td class=""><div class="uint-flex"><code class="uint-code padding-0" data-alt-id="23" data-alt-pad="4" data-use-pad="0">0x<span class="upper">0017</span></code>secp256r1</div></td></tr><tr><td class=""><div class="uint-flex"><code class="uint-code padding-0" data-alt-id="24" data-alt-pad="4" data-use-pad="0">0x<span class="upper">0018</span></code>secp384r1</div></td></tr><tr><td class=""><div class="uint-flex"><code class="uint-code padding-0" data-alt-id="25" data-alt-pad="4" data-use-pad="0">0x<span class="upper">0019</span></code>secp521r1</div></td></tr><tr><td class=""><div class="uint-flex"><code class="uint-code padding-0" data-alt-id="256" data-alt-pad="3" data-use-pad="0">0x<span class="upper">0100</span></code>ffdhe2048</div></td></tr><tr><td class=""><div class="uint-flex"><code class="uint-code padding-0" data-alt-id="257" data-alt-pad="3" data-use-pad="0">0x<span class="upper">0101</span></code>ffdhe3072</div></td></tr></tbody><tbody><tr class="thead"><td colspan="2"><h3>supported_versions</h3></td></tr></tbody><tbody class="responsive-tbody"><tr><td colspan="1" rowspan="2" class="n-640">versions</td><td class=""><div class="uint-flex"><code class="uint-code padding-0" data-alt-id="772" data-alt-pad="3" data-use-pad="0">0x<span class="upper">0304</span></code>TLS 1.3</div></td></tr><tr><td class=""><div class="uint-flex"><code class="uint-code padding-0" data-alt-id="771" data-alt-pad="3" data-use-pad="0">0x<span class="upper">0303</span></code>TLS 1.2</div></td></tr></tbody>
+</table>
+
+<div class="warn noscript">JavaScript Disabled. JSON available at: <a href="https://tls.browserleaks.com/" rel="noopener nofollow" target="_blank">https://tls.browserleaks.com/</a>.</div>
+
+<h3 class="section nohistory" id="further-reading" name="further-reading"><a href="#further-reading" title="Click to expand">Further Reading</a></h3>
+<div class="none">
+<ul class="list">
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/Security/Transport_Layer_Security" rel="noopener" target="_blank">Transport Layer Security – MDN</a></li>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/Security/Mixed_content" rel="noopener" target="_blank">Mixed Content – MDN</a></li>
+</ul>
+<ul class="list">
+  <li><a href="https://www.iana.org/assignments/tls-parameters/tls-parameters.xhtml" rel="noopener" target="_blank">Transport Layer Security (TLS) Parameters – IANA</a></li>
+  <li><a href="https://ciphersuite.info/" rel="noopener" target="_blank">TLS Cipher Suite Search – Ciphersuite Info</a></li>
+  <li><a href="https://tls13.xargs.org/" rel="noopener" target="_blank">The Illustrated TLS Connection</a></li>
+</ul>
+<ul class="list">
+  <li><a href="https://engineering.salesforce.com/tls-fingerprinting-with-ja3-and-ja3s-247362855967/" rel="noopener" target="_blank">TLS Fingerprinting with JA3 and JA3S – Salesforce</a></li>
+  <li><a href="https://www.defensive-security.com/blog/hiding-behind-ja3-hash" rel="noopener" target="_blank">Hiding behind JA3 hash – Defensive Security</a></li>
+</ul>
+<ul class="list">
+  <li><a href="https://github.com/FoxIO-LLC/ja4/blob/main/technical_details/JA4.md" rel="noopener" target="_blank">JA4: TLS Client Fingerprinting</a></li>
+</ul>
+</div>
+
+<script src="js/tls.js?v=57520745"></script>
+<h3 data-html2canvas-ignore="" id="comments"><span id="comments-title">Leave a Comment</span> (71)<span id="comments-nojs" class="noscript"></span></h3>
+<div data-html2canvas-ignore="" id="remark42"></div>
+
+<footer><div id="footer"><div>BrowserLeaks © 2011-2026 <span class="n-300">All Rights Reserved</span><br><span id="bdo"><bdo dir="rtl">m<!-- ` -->oc<span>.sk<!-- ` -->ae</span>lr<!-- ` -->es<span>wor<!-- ` -->b@t</span>ca<!-- ` -->tn<span>oc<!-- ` -->:ot</span>lia<!-- ` -->m</bdo></span></div></div></footer>
+
+</div>
+
+
+</body></html>
