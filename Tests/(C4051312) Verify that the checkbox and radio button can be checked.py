@@ -14,13 +14,11 @@ def driver():
     # Hand the browser over to the test function
     yield browser
 
-    # 2. TEARDOWN: This is guaranteed to run after the test, pass or fail
     browser.quit()
 
 
 # Pass the fixture name ('driver') into the test function
 def test_checkbox_and_radio(driver):
-    # Notice: No try/except blocks! We want errors to bubble up to Pytest.
 
     print("\nNavigating to the basic inputs page...")
     driver.get("https://testpages.eviltester.com/pages/forms/basic-inputs/")

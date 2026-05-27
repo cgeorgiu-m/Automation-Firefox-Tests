@@ -29,16 +29,13 @@ def test_javascript_alert(driver):
 
     # Step 3: Wait for the alert to appear
     print("Waiting for the JavaScript alert to appear...")
-    # Notice we use a specific Expected Condition for alerts!
     WebDriverWait(driver, 10).until(EC.alert_is_present())
 
-    # Switch Selenium's focus from the main HTML page to the native alert modal
     alert = driver.switch_to.alert
 
     # Step 4: Verify the expected result
     print(f"Alert found with text: '{alert.text}'")
     assert alert.text == "I am an alert box!", f"Assertion failed: Text was '{alert.text}'"
 
-    # Best Practice: Click "OK" on the alert to close it so it doesn't block future actions
     alert.accept()
     print("✅ Alert verified and closed successfully.")

@@ -9,12 +9,12 @@ def test_click_me_button():
     driver = webdriver.Firefox()
 
     try:
-        # Step 1: Navigate to the target URL
+        # Step 1: Go to the Url
         print("Navigating to test page...")
         driver.get("https://testpages.eviltester.com/pages/basics/basic-web-page/")
 
         # Step 2: Click on the "Click Me" button
-        # We wait up to 10 seconds for the button to be clickable on the page
+        # Waiting for 10 seconds for the button to be clickable on the page
         print("Waiting for 'Click Me' button...")
         button = WebDriverWait(driver, 10).until(
             EC.element_to_be_clickable((By.XPATH, "//button[contains(text(), 'Click Me')]"))
@@ -23,7 +23,7 @@ def test_click_me_button():
         print("Button clicked.")
 
         # Step 3: Verify the success message is displayed
-        # We wait for the specific text to become visible on the page
+        # Waiting for specific text to become visible on the page
         print("Verifying success message...")
         message_element = WebDriverWait(driver, 10).until(
             EC.visibility_of_element_located((By.XPATH, "//*[text()='You clicked the button!']"))
